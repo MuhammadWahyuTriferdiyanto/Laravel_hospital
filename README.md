@@ -1,58 +1,192 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏥 RS MediCare — Hospital Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<div align="center">
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-3-FB70A9?style=for-the-badge)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-CDN-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Midtrans](https://img.shields.io/badge/Midtrans-Payment-00AED6?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Sistem manajemen rumah sakit lengkap berbasis web dengan 5 role pengguna, rekam medis digital, antrian otomatis, dan pembayaran Midtrans.**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+[✨ Fitur](#-fitur) · [🚀 Instalasi](#-instalasi) · [🔑 Akun Demo](#-akun-demo)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 👥 Role & Akses
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Role | Dashboard | Akses Utama |
+|------|-----------|-------------|
+| 🛡 **Superadmin** | `/admin/dashboard` | Semua fitur |
+| 👔 **Admin** | `/admin/dashboard` | Dokter, pasien, kamar, obat, jadwal, pembayaran |
+| 👨‍⚕️ **Dokter** | `/doctor/dashboard` | Jadwal pasien, rekam medis, resep obat |
+| 👩‍⚕️ **Perawat** | `/nurse/dashboard` | Antrian pasien, input tanda vital |
+| 🧑 **Pasien** | `/patient/dashboard` | Booking janji, rekam medis, pembayaran |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## ✨ Fitur
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🛡 Admin Panel
+- 📊 Dashboard statistik real-time (pasien, dokter, revenue, kamar)
+- 👨‍⚕️ Manajemen dokter — CRUD + jadwal praktik per hari
+- 🧑 Manajemen pasien — riwayat lengkap, rekam medis, alergi
+- 🛏 Manajemen kamar & rawat inap — VIP, Kelas 1-3, ICU, IGD
+- 💊 Farmasi & stok obat — alert stok menipis & kadaluarsa
+- 📅 Monitor jadwal & antrian semua dokter
+- 💳 Laporan pembayaran & pendapatan bulanan
 
-```bash
-composer require laravel/boost --dev
+### 👨‍⚕️ Dokter
+- 📅 Jadwal pasien hari ini dengan nomor antrian
+- 📋 Input rekam medis — anamnesis, diagnosis, kode ICD-10, tindakan
+- 💊 Resep obat digital — pilih obat, dosis, instruksi
+- 🔄 Tindak lanjut pasien (1 minggu, 2 minggu, 1 bulan)
+- 📜 Riwayat rekam medis semua pasien
 
-php artisan boost:install
+### 👩‍⚕️ Perawat
+- 📋 Antrian pasien hari ini
+- 🩺 Input tanda vital — tekanan darah, suhu, nadi, pernapasan, BB, TB
+- ✅ Update status pasien otomatis ke "Sedang Diperiksa"
+
+### 🧑 Pasien
+- 📅 Booking janji online — **wizard 4 langkah** (Livewire real-time)
+- 💳 Pembayaran via **Midtrans** — transfer bank, e-wallet, QRIS
+- 📋 Lihat rekam medis & hasil pemeriksaan
+- 💊 Lihat resep obat dari dokter
+
+---
+
+## 🗄️ Database (13 Tabel)
+
+```
+users · doctors · doctor_schedules · nurses · patients
+appointments · medical_records · prescriptions
+rooms · inpatients · medicines · payments · notifications
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🔄 Alur Sistem
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+Pasien booking janji (Livewire 4-step wizard)
+    ↓ Admin konfirmasi
+    ↓ Perawat input tanda vital
+    ↓ Dokter isi rekam medis + resep
+    ↓ Sistem generate tagihan
+    ↓ Pasien bayar via Midtrans Snap
+    ↓ Admin monitor di dashboard
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🚀 Instalasi
 
-## Security Vulnerabilities
+```bash
+# 1. Clone & install
+git clone https://github.com/USERNAME/hospital-management.git
+cd hospital-management
+composer install
+composer require livewire/livewire midtrans/midtrans-php
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 2. Setup environment
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+### Konfigurasi `.env`
+```env
+APP_NAME="RS MediCare"
+APP_URL=http://127.0.0.1:8000
+DB_DATABASE=hospital_db
+DB_USERNAME=root
+DB_PASSWORD=
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+MIDTRANS_SERVER_KEY=SB-Mid-server-xxxx
+MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxx
+MIDTRANS_IS_PRODUCTION=false
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Daftarkan Middleware di `bootstrap/app.php`
+```php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->alias([
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
+    ]);
+})
+```
+
+### Daftarkan Livewire di `AppServiceProvider.php`
+```php
+use Livewire\Livewire;
+
+public function boot(): void {
+    Livewire::component('patient.appointment-booking',
+        \App\Http\Livewire\Patient\AppointmentBooking::class);
+    Livewire::component('doctor.medical-record-form',
+        \App\Http\Livewire\Doctor\MedicalRecordForm::class);
+}
+```
+
+```bash
+# 3. Migrasi & jalankan
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
+
+Buka: **http://127.0.0.1:8000/login** 🎉
+
+---
+
+## 🔑 Akun Demo
+
+| Role | Email | Password |
+|------|-------|----------|
+| 🛡 Superadmin | superadmin@hospital.com | password |
+| 👔 Admin | admin@hospital.com | password |
+| 👨‍⚕️ Dokter | budi@hospital.com | password |
+| 👩‍⚕️ Perawat | siti@hospital.com | password |
+| 🧑 Pasien | pasien@hospital.com | password |
+
+---
+
+## 💳 Testing Midtrans Sandbox
+
+```
+Nomor Kartu : 4811 1111 1111 1114
+CVV         : 123  |  Expired : 01/25  |  OTP : 112233
+```
+
+---
+
+## 🧰 Tech Stack
+
+| Teknologi | Kegunaan |
+|-----------|---------|
+| Laravel 12 | Backend framework |
+| PHP 8.2+ | Server-side language |
+| Livewire 3 | Real-time interaktif |
+| Tailwind CSS | UI styling (CDN) |
+| MySQL | Database |
+| Midtrans | Payment gateway |
+
+---
+
+## 📜 Lisensi
+
+MIT License
+
+---
+
+<div align="center">
+Dibuat dengan ❤️ untuk pelayanan kesehatan Indonesia 🇮🇩
+
+⭐ Kasih bintang kalau project ini membantu!
+</div>
